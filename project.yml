@@ -1,0 +1,26 @@
+name: Navigatore
+options:
+  deploymentTarget: { iOS: "17.0" }
+targets:
+  Navigatore:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.navigatore.band
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Navigatore
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [location, bluetooth-central]
+        NSBluetoothAlwaysUsageDescription: Serve per mostrare le svolte sul Band.
+        NSLocationWhenInUseUsageDescription: Serve per sapere quanto manca alla svolta.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Serve per guidarti con il telefono bloccato in tasca.

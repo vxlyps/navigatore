@@ -1,0 +1,22 @@
+name: App
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  costruisci:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && brew install xcodegen && xcodegen generate
+      - run: xcodebuild -project Navigatore.xcodeproj -scheme Navigatore -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build
+      - name: Pacchetto per l'iPhone
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Navigatore.app Payload/
+          plutil -p Payload/Navigatore.app/Info.plist
+          lipo -info Payload/Navigatore.app/Navigatore
+          zip -qry Navigatore.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: Navigatore, path: Navigatore.ipa, if-no-files-found: error }
